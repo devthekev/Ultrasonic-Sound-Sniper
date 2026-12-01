@@ -9,4 +9,5 @@ Above is the driver PCB, which has the following components included:
   - ESP32-WROOM-32U-N16 (Microcontroller)
   - AP63200WU-7 (Buck IC)
   - PCM5102A (Digital to Analog Audio converter)
+
 The job of the ESP32 is pretty self explanatory, it receives the Bluetooth Audio signals from the connected device, then modulates it internally with 40 kHz with code. It creates a SSB (Single Sideband) with square root modulation (likely lookup tables/2 core separated for performance). Single-Sideband (SSB) modulation reduces harmonic distortion and improves audio clarity compared to standard Double-Sideband Amplitude Modulation (DSB-AM), though DSB-AM does create higher pressure.

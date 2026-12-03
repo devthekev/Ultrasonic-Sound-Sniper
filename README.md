@@ -10,11 +10,11 @@ To use it, hold the handle at the back and aim it in the direction you want the 
 
 A 1 kHz tone is wavelength about 34 cm. A 40 kHz tone is 8.6 mm. Since the array is wider than that, the ultrasonic comes out as a narrow beam (thus why it's directional, and called sound sniper) instead of spreading everywhere.
 
-You can't hear 40 kHz, but air isn't perfectly linear. If the ultrasonic is loud enough, the air itself demodulates the signal as the beam travels, and the audio shows up along the beam. So the sound is made in the air, not at the speaker.
+You can't hear 40 kHz, but air isn't perfectly linear. If the ultrasonic is loud enough, the air itself demodulates the signal as the beam travels and the audio shows up along the beam. So the audible sound is created mid-air, not at the speaker.
 
-The catch is that the air demodulates by squaring the envelope of the signal. If you just feed audio straight in, it comes out distorted. So my code in the above (for Arduino ino project) takes the square root first then the air squares it back to the original sound. There is also a frequency response issue. The demodulated sound gets louder as frequency goes up (about 12 dB per octave apparently after some research), so the audio needs some bass boost before modulation to sound flat enough to our ears.
+Air demodulates ultrasonic frequencies by squaring the envelope of the signal. If you just feed audio straight in, it comes out distorted, because it will be the original code but just squared. So my code in the above (for Arduino INO project) takes the square root first then the air squares it back to the original sound. There is also a frequency response issue, the demodulated sound gets louder as frequency goes up (about 12 dB per octave apparently after some research), so the audio needs some bass boost before modulation to sound flat enough to our ears otherwise it's pitched a bit too high and will sound eerie.
 
-I'm going with single sideband (SSB) instead of regular double sideband AM (DSB-AM) you might encounter online in other DIY kits. SSB gives less harmonic distortion and clearer audio, but DSB-AM makes higher pressure, so it depends, but the audio quality will be better.
+I'm going with single sideband (SSB) instead of regular double sideband AM (DSB-AM) you might encounter online in other DIY kits. SSB gives less harmonic distortion and clearer audio, but DSB-AM makes higher pressure, so it depends, but the audio quality will be better with SSB and it's less commonly used unless it's in professional applications, so I wanted to try something new out.
 
 ## Circuit
 
@@ -30,13 +30,13 @@ This is the driver PCB. It has:
 
 - PCM5102A (digital to analog audio converter)
 
-The ESP32 receives the Bluetooth audio from the connected device, then modulates it internally with 40 kHz in code. It makes an SSB signal with square root modulation, using lookup tables so it can keep up (and maybe splitting the work across both cores).
+The ESP32 receives the Bluetooth audio from the connected device, then modulates it internally with 40 khz (carrier wave) in code. It makes an SSB signal with square root modulation, using lookup tables so it can keep up (and maybe splitting the work across both cores).
 
-The PCM5102A takes the digital signal from the ESP32 (digital is just pre-agreed values, usually 1s and 0s, or on and off) and converts it to analog, which is a changing voltage. Any speaker, or the TPA3255 in this case, needs that analog signal. 
+The PCM5102A takes the digital signal from the ESP32 (digital is just pre-agreed values, usually 1s and 0s, or on and off) and converts it to analog, which is a changing voltage (so difference in amplitude). Any speaker, or the TPA3255 in this case, needs that analog signal to output actual sound and not buzzing. 
 
-The AP63200 is a 2A buck converter. It steps the battery voltage from 24v down to what the ESP32 and the DAC run on, which is 3.3v/3v3 on the board.
+The AP63200WU-7 is a 2A buck converter, it steps the battery voltage from 24v down to what the ESP32 and the DAC run on, which is 3.3v/3v3 on the board.
 
-The TPA3255 amplifies the analog signal from the PCM5102A to a high enough voltage and current to drive 160 transducers. It uses a resonant LC tank to get the voltage up to 100+ V peak (it's AC at 40 kHz). The array has a lot of capacitance, which can trigger the protection circuit on the TPA3255. That is why I use a 0.8 mh inductor and why the array is wired 4 in series with 40 of those in parallel. That way I don't need a super high voltage or a super high capacitance power supply.
+The TPA3255 amplifies the analog signal from the PCM5102A to a high enough voltage and current to drive 160 transducers. It uses a resonant LC tank to get the voltage up to 100+ V peak (it's AC at 40 kHz). The array has a lot of capacitance, which can trigger the protection circuit on the TPA3255. That is why I use a 0.8 mh inductor and why the array is wired 4 in series with 40 of those in parallel. That way I don't need a super high voltage or a super high capacitance resistant power supply which are pretty pricey.
 
 ## Transducer array
 

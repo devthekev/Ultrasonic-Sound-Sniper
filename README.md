@@ -23,15 +23,18 @@ I started with an ESP32-C5 in mind, but the C5 does not have Bluetooth Classic A
 <img width="363" height="446" alt="Driver Board" src="https://github.com/user-attachments/assets/00bde2ab-d42e-4e83-a1c2-1bb26e9073bd" />
 
 This is the driver PCB. It has:
+
 - ESP32-WROOM-32U-N16 (microcontroller)
+
 - AP63200WU-7 (buck IC)
+
 - PCM5102A (digital to analog audio converter)
 
 The ESP32 receives the Bluetooth audio from the connected device, then modulates it internally with 40 kHz in code. It makes an SSB signal with square root modulation, using lookup tables so it can keep up (and maybe splitting the work across both cores).
 
-The PCM5102A takes the digital signal from the ESP32 (digital is just pre-agreed values, usually 1s and 0s, or on and off) and converts it to analog, which is a changing voltage. Any speaker, or the TPA3255 in this case, needs that analog signal. It supports sample rates up to 384 kHz, which matters because the modulated signal goes way above normal audio.
+The PCM5102A takes the digital signal from the ESP32 (digital is just pre-agreed values, usually 1s and 0s, or on and off) and converts it to analog, which is a changing voltage. Any speaker, or the TPA3255 in this case, needs that analog signal. 
 
-The AP63200 is a 2A buck converter. It steps the battery voltage down to what the ESP32 and the DAC run on, which is 3.3v/3v3 on the board.
+The AP63200 is a 2A buck converter. It steps the battery voltage from 24v down to what the ESP32 and the DAC run on, which is 3.3v/3v3 on the board.
 
 The TPA3255 amplifies the analog signal from the PCM5102A to a high enough voltage and current to drive 160 transducers. It uses a resonant LC tank to get the voltage up to 100+ V peak (it's AC at 40 kHz). The array has a lot of capacitance, which can trigger the protection circuit on the TPA3255. That is why I use a 0.8 mh inductor and why the array is wired 4 in series with 40 of those in parallel. That way I don't need a super high voltage or a super high capacitance power supply.
 
@@ -49,7 +52,7 @@ f = 1 / (2 x pi x sqrt(0.8 mH x 20 nF)) = about 39.8 kHz (close enough to 40khz)
 
 ## Power
 
-The battery is a 24V LiFePO4, 4000 mah, with a built-in BMS. The main switch goes between the battery and everything else, and an XT60 splitter feeds the TPA3255 and the driver board. I used 14 AWG for the power wires and 22 AWG for signals, as 14 AWG for signal wires would be way too stiff, unless it's for the connection to the array.
+The battery is a 24V, 4000 mah, with a built-in BMS.  I used 14 AWG for the power wires and 22 AWG for signals, as 14 AWG for signal wires would be way too stiff, unless it's for the connection to the array.
 
 On this battery the TPA3255 is running at a pretty low supply voltage, so don't expect anything close to the 300W on its output. The resonant tank is what gets the voltage up across the array, which will increase distance range (audiable). The amp gets warm, but it has a heatsink included, I might need a fan, depending on heat, but that's for later.
 
@@ -61,23 +64,29 @@ The full list with links and prices is in the BOM csv. In short: 200 transducers
 
 I decided to implement SSB with a square root LUT, as when the sound demodulates mid-air it reverses the square root, or basically squares the sound.
 
-The signal path is:
 
-Bluetooth audio -> mono -> volume -> filtering -> soft clip -> square root LUT -> SSB modulation on the 40 kHz carrier -> I2S -> PCM5102A -> TPA3255 -> transducers
 
 A few notes:
+
 - The LUT (look up table) is small and uses interpolation, so it fits in RAM next to Bluetooth.
+
 - Volume is squared (step^2 / max^2) so each press feels about the same (see references in fallen journals).
+
 - The output sample rate has to be way higher than the Bluetooth audio rate to fit a 40 kHz carrier plus sidebands. 192 kHz is the minimum I'd bother with, and 384 kHz is better. That means the audio has to be upsampled first. Higher is essentially better audio quality but more processing power needed.
+
 - The Bluetooth callback runs in a time-critical task, so the processing code is kept short and in IRAM.
+
 - Buttons use a debounce state machine. Short press does volume or play/pause, long press does next/previous.
 
 Libraries: [arduino-audio-tools](https://github.com/pschatzmann/arduino-audio-tools) and [ESP32-A2DP](https://github.com/pschatzmann/ESP32-A2DP). (install these libraries in Arduino IDE!)
 
 To flash it, install the ESP32 board package and both libraries, pick ESP32 Dev Module, and connect a 3.3V USB to serial adapter to TX, RX and GND. Hold IO0 low while resetting to get into flash mode. The serial monitor runs at 115200. Then pair with "Ultrasonic_Speaker" from your phone (bluetooth). Don't power the board from the adapter and the battery at the same time (otherwise something bad will happen)...
+
 Also test before you use it, at low volume and a long distance in case issues pop up.
 
 ## Safety
 
 Loud ultrasound can give some people headaches or nausea and the demodulated audio can still hurt your hearing if it's loud. Please keep the volume low and don't point it at anyone's head! Dogs and cats can hear ultrasonic too, so keep them out of the beam. Do not use this in a closed indoor space! It will bounce around and it will be loud.
+
 The array also gets to 100+ V peak when it's running, so don't touch it while it's on, unless you're ElectroBOOM which of course can do that.
+

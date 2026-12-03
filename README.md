@@ -15,3 +15,7 @@ Above is the driver PCB, which has the following components included:
 - The job of the PCM5102A chip here is to receive digital signals from the ESP32 (digital is pre-agreed values that are usually 1 and 0s, or on and off) it converts that to analog, which is change in voltage amplitude, and is needed for any speaker or the TPA3255 in this case.
 
 - The job of the TPA3255 is to amplify the analog signal from the PCM5102A output to a high enough voltage (using resonance LC tank to generate a higher voltage 100+ VDC) and high enough amperage to drive 160 transducers. It is also needed to be resilient enough against the high capacitance of the transducer array, which is also why the 0.8 mh inductor is used and which is also why a 4 in series and those in 40 parallel is used. It prevents to need of a too high voltage, nor a too high capacitance that can trigger the protection circuit on the TPA3255.
+## Transducer Array
+This transducer array has 160 transducers, with 4 in series (+ to -) and 40 of those series parts in parallel (4 x 40 = 160).
+<img width="330" height="446" alt="image" src="https://github.com/user-attachments/assets/a069a883-dcb6-42dc-b2b7-bb79bc40d938" />
+You can use either solder the wires directly for better mechanical stability and you can use the screw terminal for prototyping.

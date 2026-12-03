@@ -18,4 +18,7 @@ Above is the driver PCB, which has the following components included:
 ## Transducer Array
 This transducer array has 160 transducers, with 4 in series (+ to -) and 40 of those series parts in parallel (4 x 40 = 160).
 <img width="330" height="446" alt="image" src="https://github.com/user-attachments/assets/a069a883-dcb6-42dc-b2b7-bb79bc40d938" />
+
 You can use either solder the wires directly for better mechanical stability and you can use the screw terminal for prototyping.
+## Code
+I decided to implement SSB with Square root LUT, as when the sound demodulates mid-air, it reverses the square root, it actually squares the sound.

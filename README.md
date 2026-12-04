@@ -1,5 +1,11 @@
 # Ultrasonic-Sound-Sniper
 
+<img width="237" height="374" alt="image" src="https://github.com/user-attachments/assets/c32cd6bd-a725-4afe-b277-1b8ff1ffc702" />
+
+<img width="216" height="343" alt="image" src="https://github.com/user-attachments/assets/16aca6a5-a213-4667-b2bf-cfce240857a3" />
+
+<img width="221" height="380" alt="image" src="https://github.com/user-attachments/assets/219e9a94-7df0-451f-aee4-1d921666a8f1" />
+
 An ultra directional speaker made with ultrasonic frequency that self demodulates mid-air. Putting a low frequency sound into a 40khz carrier wave makes the speaker extremely directional, because ultrasonic doesn't ripple and spread as much as lower frequencies.
 
 My basic 3D model is here, with the modules inside, the PCB array with cut out dimensions, the circuit PCB, and the battery along with the TPA3255: https://www.tinkercad.com/things/eGxMjF0Q8EH-ultrasonic-sniper-cad?sharecode=Q6QK6M7jmhA02e-ACNADm48T_8ih3mYKFK7yHCT3XJc

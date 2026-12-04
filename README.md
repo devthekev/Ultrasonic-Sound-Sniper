@@ -8,7 +8,9 @@
 
 An ultra directional speaker made with ultrasonic frequency that self demodulates mid-air. Putting a low frequency sound into a 40khz carrier wave makes the speaker extremely directional, because ultrasonic doesn't ripple and spread as much as lower frequencies.
 
-My basic 3D model is here, with the modules inside, the PCB array with cut out dimensions, the circuit PCB, and the battery along with the TPA3255: https://www.tinkercad.com/things/eGxMjF0Q8EH-ultrasonic-sniper-cad?sharecode=Q6QK6M7jmhA02e-ACNADm48T_8ih3mYKFK7yHCT3XJc
+My basic 3D model is here, with the modules inside, the PCB array with cut out dimensions, the circuit PCB, and the battery along with the TPA3255: 
+
+https://cad.onshape.com/documents/8142daa074df4f0a08ce9462/w/41a506cb47cd73587594e7fc/e/88bce35d9a422e409b4f8a1c?renderMode=0&uiState=6b1337352e1a71c0145a00c1
 
 To use it, hold the handle at the back and aim it in the direction you want the sound to go. There are 3 buttons: volume up, volume down, and play/pause. Long press a volume button (800ms) to skip to the next or previous song.
 

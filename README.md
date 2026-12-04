@@ -90,3 +90,41 @@ Loud ultrasound can give some people headaches or nausea and the demodulated aud
 
 The array also gets to 100+ V peak when it's running, so don't touch it while it's on, unless you're ElectroBOOM which of course can do that.
 
+# Assembly & Build
+
+For this project, I have decided to not use and 3D printed or acrylic with laser cutting. Those options are more custom and drive the price a lot higher. 3D printing a case that is oversized for standard printers with bed plate of 220mm will require bigger printer with higher cost. Laser cutting a cast acrylic sheet is around ~$100 per hour at FAB labs, so both are not viable or cheap options, especially when cost of just other materials is that high. 
+
+## Testing Transducers
+
+Before getting directly to building (or soldering) in this case, if the transducers you bought are extremely cheap or less than $1.50 and comes from China, you might want to check a lot of things prior to use, as a lot of them come from left overs or ones that did not pass quality inspections or standards for automobiles, sonar, and other devices. Even though the quality is not as good, it suffices for this project, as the main purpose is sound, not measurements.
+
+What needs to be checked includes:
+
+- Polarity, even when marked, can be incorrect and the entire array will malfunction if even 1 is flipped.
+
+- Centre frequency, the optimal frequency where it runs on.
+  
+- Efficiency, how well the power is used and transferred to sound.
+
+We want all of the above to match pretty evenly for optimal performance, so I will be using a DIY tester with ESP32S3 and Arduino Uno I have on hand. (Code will be attached as developing) The Arduino Uno will create a 40 khz sine wave, then I will use a receiver transducer that is known to be good with the ESP32S3. 
+
+The ESP32S3 will detect the sine wave, and if the pressure is inversed, you'll know this transducer is polarity swapped. It will also measure its accuracy and/or efficiency on 40 khz. If it drifts too much, it's a bad one and should not be used. If there is no output at all, then that means the piezo inside has either cracked or short circuited. 
+
+## Soldering Transducers
+
+Make sure you have completed the step above, as it will be extremely hard to debug if only one or two mismatched transducers are causing the issue!
+
+If you do not use the flux attached in BOM, make sure to purchase or use a good quality NO-CLEAN flux! (Unless you want to have to clean each one of the 320 legs with alcohol) Apply a small drop of flux once you have put the transducer in. 
+
+If you do not have experience soldering, please watch this video! (Non affiliated) https://www.youtube.com/shorts/PbAXsy-kIVU
+But make sure to apply flux before applying heat or solder! 
+
+Be aware of cold solder beads, where it looks like a ball and not a smooth crescent shaped tear drop shaped solder. Also be careful not to apply heat too high or for too long, otherwise the piezo can crack! 
+
+## Case
+
+The ABS case included in the BOM is made primarily for junction box, but its dimensions match exactly what I need (35cm x 25cm x 15cm). Cut out the front section to fit the transducer array.
+
+Mark through the PCBs M3 holes after aligning to know where to drill later.
+
+# Work In Progress! The Build Instructions Will Be Updated.

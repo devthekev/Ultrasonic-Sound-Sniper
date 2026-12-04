@@ -28,9 +28,9 @@ I'm going with single sideband (SSB) instead of regular double sideband AM (DSB-
 
 I started with an ESP32-C5 in mind, but the C5 does not have Bluetooth Classic Audio, only Bluetooth Low Energy Audio, which is not supported on any iOS devices. So I went with the original ESP32-WROOM-32U-N16 for its capabilities. I picked an ESP32 because it is efficient and draws low current, it is cheap and mass produced, and it is easy to work with compared to other MCUs.
 
-<img width="363" height="446" alt="Driver Board" src="https://github.com/user-attachments/assets/00bde2ab-d42e-4e83-a1c2-1bb26e9073bd" />
+<img width="370" height="451" alt="image" src="https://github.com/user-attachments/assets/510eebce-3d04-4480-a5b1-1d2f18fe5211" />
 
-<img width="335" height="411" alt="image" src="https://github.com/user-attachments/assets/bfc2c264-410f-4cda-a444-4fad454b0962" />
+<img width="332" height="408" alt="image" src="https://github.com/user-attachments/assets/63c8bb2f-c93c-4dc7-9bd4-1e18de3e2a22" />
 
 <img width="758" height="425" alt="image" src="https://github.com/user-attachments/assets/b8dbef0b-950d-4d24-a888-768c42978004" />
 

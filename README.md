@@ -10,7 +10,9 @@ An ultra directional speaker made with ultrasonic frequency that self demodulate
 
 My basic 3D model is here, with the modules inside, the PCB array with cut out dimensions, the circuit PCB, and the battery along with the TPA3255: https://www.tinkercad.com/things/eGxMjF0Q8EH-ultrasonic-sniper-cad?sharecode=Q6QK6M7jmhA02e-ACNADm48T_8ih3mYKFK7yHCT3XJc
 
-To use it, hold the handle at the back and aim it in the direction you want the sound to go. There are 3 buttons: volume up, volume down, and play/pause. Long press a volume button (1-2 secs) to skip to the next or previous song.
+To use it, hold the handle at the back and aim it in the direction you want the sound to go. There are 3 buttons: volume up, volume down, and play/pause. Long press a volume button (800ms) to skip to the next or previous song.
+
+The reason why I decided to make this was pure coincidence. I saw a Great Scott video explaining about a parametric array (small scale DIY with 555 IC) and compared to a bought one. I decided it would be a cool project to work with and a big challenge to overcome as my first hardware project that I put dedication into completing, so I hope you enjoy learning new stuff from this, and best of luck if you're making your own!
 
 ## How it works
 
@@ -27,6 +29,10 @@ I'm going with single sideband (SSB) instead of regular double sideband AM (DSB-
 I started with an ESP32-C5 in mind, but the C5 does not have Bluetooth Classic Audio, only Bluetooth Low Energy Audio, which is not supported on any iOS devices. So I went with the original ESP32-WROOM-32U-N16 for its capabilities. I picked an ESP32 because it is efficient and draws low current, it is cheap and mass produced, and it is easy to work with compared to other MCUs.
 
 <img width="363" height="446" alt="Driver Board" src="https://github.com/user-attachments/assets/00bde2ab-d42e-4e83-a1c2-1bb26e9073bd" />
+
+<img width="335" height="411" alt="image" src="https://github.com/user-attachments/assets/bfc2c264-410f-4cda-a444-4fad454b0962" />
+
+<img width="758" height="425" alt="image" src="https://github.com/user-attachments/assets/b8dbef0b-950d-4d24-a888-768c42978004" />
 
 This is the driver PCB. It has:
 
@@ -50,6 +56,10 @@ The array has 160 transducers. 4 are in series (+ to -), and 40 of those strings
 
 <img width="330" height="446" alt="image" src="https://github.com/user-attachments/assets/a069a883-dcb6-42dc-b2b7-bb79bc40d938" />
 
+<img width="301" height="407" alt="image" src="https://github.com/user-attachments/assets/c68c4e44-32a4-4c4d-9d92-c77d68155241" />
+
+<img width="731" height="367" alt="image" src="https://github.com/user-attachments/assets/b0937f7a-d013-413f-8772-c94ab2893f26" />
+
 You can solder the wires directly for better mechanical stability, or use the screw terminal while prototyping, so it's flexible.
 
 One 16mm transducer is roughly 2 nF, 4 in series is about 0.5 nF, and 40 of those in parallel is about 20 nF. With the 0.8 mH inductor:
@@ -67,6 +77,8 @@ On this battery the TPA3255 is running at a pretty low supply voltage, so don't 
 The full list with links and prices is in the BOM csv. In short: 200 transducers, the array PCB and driver board from JLCPCB, a TPA3255 mono board, the 0.8 mH inductor, 0.22 uF film caps for the amp mod, the battery, a power switch, XT60 (x3), screw terminals, a U.FL antenna, a USB to serial adapter for flashing (in my case CH341A, 5v), buttons, wire, heat shrink, thermal paste, flux, solder, M3 hardware, handles and an ABS junction box (about 35 x 25 x 15 cm). It comes to about CAD 738 (USD 546) with shipping and tax.
 
 ## Code
+
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/20569d55-d76b-42c6-a773-4ee441a65a81" />
 
 I decided to implement SSB with a square root LUT, as when the sound demodulates mid-air it reverses the square root, or basically squares the sound.
 
@@ -102,6 +114,8 @@ For this project, I have decided to not use and 3D printed or acrylic with laser
 
 ## Testing Transducers
 
+<img width="286" height="277" alt="image" src="https://github.com/user-attachments/assets/2ec4c10c-2e72-493a-b6c1-45c68973e761" />
+
 Before getting directly to building (or soldering) in this case, if the transducers you bought are extremely cheap or less than $1.50 and comes from China, you might want to check a lot of things prior to use, as a lot of them come from left overs or ones that did not pass quality inspections or standards for automobiles, sonar, and other devices. Even though the quality is not as good, it suffices for this project, as the main purpose is sound, not measurements.
 
 What needs to be checked includes:
@@ -128,6 +142,8 @@ But make sure to apply flux before applying heat or solder!
 Be aware of cold solder beads, where it looks like a ball and not a smooth crescent shaped tear drop shaped solder. Also be careful not to apply heat too high or for too long, otherwise the piezo can crack! 
 
 ## Case
+
+<img width="313" height="257" alt="image" src="https://github.com/user-attachments/assets/80a82420-e14c-45d2-ae80-ac5b13368ea9" />
 
 The ABS case included in the BOM is made primarily for junction box, but its dimensions match exactly what I need (35cm x 25cm x 15cm). Cut out the front section to fit the transducer array.
 

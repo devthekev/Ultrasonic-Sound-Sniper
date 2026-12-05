@@ -110,6 +110,11 @@ The array also gets to 100+ V peak when it's running, so don't touch it while it
 
 For this project, I have decided to not use and 3D printed or acrylic with laser cutting. Those options are more custom and drive the price a lot higher. 3D printing a case that is oversized for standard printers with bed plate of 220mm will require bigger printer with higher cost. Laser cutting a cast acrylic sheet is around ~$100 per hour at FAB labs, so both are not viable or cheap options, especially when cost of just other materials is that high. 
 
+For the PCB, when using JLCPCB, even though placement of the ESP32 is correct in KiCAD, it will be slightly higher here. Make sure to move it down in the 3D component placer by 3-4 presses of down button or until the metal aligns with the pads like in the screenshot below.
+
+<img width="959" height="475" alt="image" src="https://github.com/user-attachments/assets/f608c8ca-fcc1-4dea-a4a9-4ecacc1d1c75" />
+
+
 ## Testing Transducers
 
 <img width="286" height="277" alt="image" src="https://github.com/user-attachments/assets/2ec4c10c-2e72-493a-b6c1-45c68973e761" />

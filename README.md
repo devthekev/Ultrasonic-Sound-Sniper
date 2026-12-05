@@ -74,10 +74,6 @@ The battery is a 24V, 4000 mah, with a built-in BMS.  I used 14 AWG for the powe
 
 On this battery the TPA3255 is running at a pretty low supply voltage, so don't expect anything close to the 300W on its output. The resonant tank is what gets the voltage up across the array, which will increase distance range (audiable). The amp gets warm, but it has a heatsink included, I might need a fan, depending on heat, but that's for later.
 
-## Parts
-
-The full list with links and prices is in the BOM csv. In short: 200 transducers, the array PCB and driver board from JLCPCB, a TPA3255 mono board, the 0.8 mH inductor, 0.22 uF film caps for the amp mod, the battery, a power switch, XT60 (x3), screw terminals, a U.FL antenna, a USB to serial adapter for flashing (in my case CH341A, 5v), buttons, wire, heat shrink, thermal paste, flux, solder, M3 hardware, handles and an ABS junction box (about 35 x 25 x 15 cm). It comes to about CAD 738 (USD 546) with shipping and tax.
-
 ## Code
 
 <img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/20569d55-d76b-42c6-a773-4ee441a65a81" />
